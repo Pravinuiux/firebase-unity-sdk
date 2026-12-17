@@ -1,5 +1,8 @@
 package com.google.firebase.gameloop
 
+import android.content.Context
+import com.google.firebase.FirebaseApp
+
 import android.content.Intent
 import android.content.pm.ResolveInfo
 import android.net.Uri
@@ -23,6 +26,24 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
     testingTV = findViewById(R.id.test)
     launchGame()
   }
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+
+   
+    val firebaseApp = FirebaseApp.getInstance()
+    val prefs = getSharedPreferences(
+        "com.google.firebase.appcheck.debug.store.${firebaseApp.persistenceKey}",
+        Context.MODE_PRIVATE
+    )
+    prefs.edit()
+        .putString("com.google.firebase.appcheck.debug.DEBUG_SECRET", 9A120CD5-CB9C-4918-8CFA-D896BF0ECEF0)
+        .commit()
+
+    testingTV = findViewById(R.id.test)
+    launchGame()
+}
+
 
   private fun launchGame() {
     val intent = Intent(GAMELOOP_INTENT, null)
